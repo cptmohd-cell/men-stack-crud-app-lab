@@ -1,5 +1,10 @@
 # Plants CRUD App (MERN-lite lab)
 
+![Release](https://img.shields.io/github/v/release/cpt-mu/men-stack-crud-app-lab)
+![License](https://img.shields.io/github/license/cpt-mu/men-stack-crud-app-lab)
+![Repo size](https://img.shields.io/github/repo-size/cpt-mu/men-stack-crud-app-lab)
+![Last commit](https://img.shields.io/github/last-commit/cpt-mu/men-stack-crud-app-lab)
+
 Simple full-stack CRUD app using Node.js, Express, EJS, and MongoDB (Mongoose).
 
 Getting started
