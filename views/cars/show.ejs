@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+
+  <h1><%= car.make %> <%= car.model %> (<%= car.year %>)</h1>
+
+  <% if (car.image) { %>
+    <img src="<%= car.image %>" alt="<%= car.make %> <%= car.model %>" style="max-width:300px;">
+  <% } %>
+
+  <p><strong>Price:</strong> <%= car.price ? '$' + car.price : 'N/A' %></p>
+  <p><strong>Electric:</strong> <%= car.isElectric ? 'Yes' : 'No' %></p>
+  <p></p>
+
+  <a href="/cars/<%= car._id %>/edit">Edit</a>
+
+  <form action="/cars/<%= car._id %>?_method=DELETE" method="POST" style="display:inline">
+    <button type="submit" onclick="return confirm('Delete this car?')">Delete</button>
+  </form>
+
+  <p><a href="/cars">Back to all</a></p>
+
+<%- include('../partials/footer') %>

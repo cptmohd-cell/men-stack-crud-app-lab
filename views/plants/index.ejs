@@ -1,0 +1,18 @@
+<% include ../partials/header %>
+
+  <h1>All Plants</h1>
+
+  <% if (plants.length === 0) { %>
+    <p>No plants yet. <a href="/plants/new">Create one</a>.</p>
+  <% } else { %>
+    <ul>
+      <% plants.forEach(function(plant){ %>
+        <li>
+          <a href="/plants/<%= plant._id %>"><strong><%= plant.name %></strong></a>
+          - <%= plant.difficulty %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+<% include ../partials/footer %>

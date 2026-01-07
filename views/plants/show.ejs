@@ -1,0 +1,21 @@
+<% include ../partials/header %>
+
+  <h1><%= plant.name %></h1>
+
+  <% if (plant.image) { %>
+    <img src="<%= plant.image %>" alt="<%= plant.name %>" style="max-width:300px;">
+  <% } %>
+
+  <p><strong>Difficulty:</strong> <%= plant.difficulty %></p>
+  <p><strong>Indoor:</strong> <%= plant.isIndoor ? 'Yes' : 'No' %></p>
+  <p><%= plant.description %></p>
+
+  <a href="/plants/<%= plant._id %>/edit">Edit</a>
+
+  <form action="/plants/<%= plant._id %>?_method=DELETE" method="POST" style="display:inline">
+    <button type="submit" onclick="return confirm('Delete this plant?')">Delete</button>
+  </form>
+
+  <p><a href="/plants">Back to all</a></p>
+
+<% include ../partials/footer %>

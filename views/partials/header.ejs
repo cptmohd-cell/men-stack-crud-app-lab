@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cars App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/cars">All Cars</a> |
+        <a href="/cars/new">New Car</a>
+      </nav>
+    </header>
+    <main>
+    <% if (success && success.length) { %>
+      <div style="background:#e6ffed;border:1px solid #b7f0c6;padding:8px;margin:8px 0;color:#055a12;">
+        <%= success[0] %>
+      </div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div style="background:#ffe6e6;border:1px solid #f0b7b7;padding:8px;margin:8px 0;color:#5a0505;">
+        <%= error[0] %>
+      </div>
+    <% } %>

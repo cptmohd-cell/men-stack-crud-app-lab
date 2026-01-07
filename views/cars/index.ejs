@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+
+  <h1>All Cars</h1>
+
+  <% if (cars.length === 0) { %>
+    <p>No cars yet. <a href="/cars/new">Create one</a>.</p>
+  <% } else { %>
+    <ul>
+      <% cars.forEach(function(car){ %>
+        <li>
+          <a href="/cars/<%= car._id %>"><strong><%= car.make %> <%= car.model %></strong></a>
+          - <%= car.year %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+<%- include('../partials/footer') %>

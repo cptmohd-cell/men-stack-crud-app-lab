@@ -1,0 +1,37 @@
+<% include ../partials/header %>
+
+  <h1>New Plant</h1>
+
+  <form action="/plants" method="POST">
+    <label>Name<br>
+      <input type="text" name="name" value="<%= plant.name || '' %>" required>
+    </label>
+    <br>
+    <label>Description<br>
+      <textarea name="description" required><%= plant.description || '' %></textarea>
+    </label>
+    <br>
+    <label>Image URL<br>
+      <input type="text" name="image" value="<%= plant.image || '' %>">
+    </label>
+    <br>
+    <label>Indoor?
+      <input type="checkbox" name="isIndoor" value="true" <%= plant.isIndoor ? 'checked' : '' %> >
+    </label>
+    <br>
+    <label>Difficulty
+      <select name="difficulty">
+        <option value="easy" <%= (plant.difficulty === 'easy') ? 'selected' : '' %>>Easy</option>
+        <option value="medium" <%= (plant.difficulty === 'medium') ? 'selected' : '' %>>Medium</option>
+        <option value="hard" <%= (plant.difficulty === 'hard') ? 'selected' : '' %>>Hard</option>
+      </select>
+    </label>
+    <br>
+    <button type="submit">Create Plant</button>
+  </form>
+
+  <% if (errors) { %>
+    <pre style="color:red;"><%= JSON.stringify(errors, null, 2) %></pre>
+  <% } %>
+
+<% include ../partials/footer %>
